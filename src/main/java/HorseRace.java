@@ -29,6 +29,28 @@ public class HorseRace {
      * @return the winning horse, or null if it is a draw
      */
     public Horse race() {
-        // TODO: replace this line with your code.
+        horse1.resetPosition();
+        horse2.resetPosition();
+
+        while (!horse1.hasFinished() && !horse2.hasFinished()) {
+            horse1.advance();
+            horse2.advance();
+        }
+
+        if (horse1.hasFinished() && horse2.hasFinished()) {
+            horse1.recordDraw();
+            horse2.recordDraw();
+            return null;
+        }
+        else if (horse1.hasFinished()) {
+            horse1.recordWin();
+            horse2.recordLoss();
+            return horse1;
+        }
+        else {
+            horse2.recordWin();
+            horse1.recordLoss();
+            return horse2;
+        }
     }
 }
